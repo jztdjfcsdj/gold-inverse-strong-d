@@ -1,0 +1,121 @@
+
+name: Lean verification
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [fast, full]
+        default: full
+      target:
+        description: Optional qualified module for Fast
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Select targets and check source
+        id: selection
+        env:
+          MODE: ${{ inputs.mode || 'full' }}
+          BASE: ${{ github.event.before }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          if [[ "$TARGET" == FULL ]]; then MODE=full; TARGET=""; fi
+          python3 scripts/select_modules.py --mode "$MODE" --target "$TARGET" --base "$BASE"
+          echo "count=$(wc -l < evidence/targets)" >> "$GITHUB_OUTPUT"
+          echo "mode=$(cat evidence/mode)" >> "$GITHUB_OUTPUT"
+          git rev-parse HEAD | tee evidence/project-commit.txt
+
+      - name: Source Guard
+        id: guard
+        run: |
+          set -euo pipefail
+          python3 scripts/source_guard.py | tee evidence/source-guard.log
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            .lake/packages
+          key: lean-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.lean') }}
+
+      - name: Prepare locked environment
+        run: |
+          set -euo pipefail
+          if [ ! -x ~/.elan/bin/lean ]; then
+            curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee evidence/lean-version.txt
+          grep -F 'version 4.37.0-rc2,' evidence/lean-version.txt
+          lake exe cache get 2>&1 | tee evidence/cache.log
+          git diff --exit-code -- lake-manifest.json
+          git -C .lake/packages/mathlib rev-parse HEAD | tee evidence/mathlib-commit.txt
+          grep -Fx 0c200c9b54fe785fbaeea52be8f47c60245788bc evidence/mathlib-commit.txt
+
+      - uses: actions/cache@v4
+        if: steps.selection.outputs.mode == 'fast'
+        with:
+          path: .lake/build
+          key: project-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.lean') }}-${{ github.sha }}
+
+      - name: Lean Build
+        id: modules
+        if: hashFiles('evidence/targets') != '' && steps.selection.outputs.count != '0'
+        run: |
+          set -euo pipefail
+          python3 scripts/build_modules.py
+
+      - name: Full Build
+        id: full
+        if: steps.selection.outputs.mode == 'full'
+        run: |
+          set -euo pipefail
+          lake build 2>&1 | tee evidence/full-build.log
+
+      - name: Axiom Audit
+        id: audit
+        if: steps.selection.outputs.mode == 'full'
+        run: |
+          set -euo pipefail
+          lake env lean GoldStrongD/AxiomAudit.lean 2>&1 | tee evidence/axiom-audit.log
+          python3 scripts/audit_axioms.py evidence/axiom-audit.log | tee evidence/axiom-result.log
+
+      - name: Record stage results
+        if: always()
+        env:
+          GUARD: ${{ steps.guard.outcome }}
+          MODULES: ${{ steps.modules.outcome }}
+          FULL: ${{ steps.full.outcome }}
+          AUDIT: ${{ steps.audit.outcome }}
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          statuses = {'success':'PASS','failure':'FAIL','skipped':'NOT RUN','cancelled':'CANCELLED','':'NOT RUN'}
+          stages = [('Source Guard','GUARD'), ('Lean Build','MODULES'), ('Full Build','FULL'), ('Axiom Audit','AUDIT')]
+          Path('evidence/stages.tsv').write_text('stage\tresult\n' + ''.join(f'{stage}\t{statuses[os.environ[key]]}\n' for stage,key in stages))
+          PY
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence
+            lake-manifest.json
