@@ -1,0 +1,3 @@
+# Historical computational experiments
+
+These scripts and small logs are preserved from the source snapshot for context. They are not the formal proof. `generate_certificates.py` generates witness tables; `gold_inverse.py`, `higher_codim.py`, `independent_original.py`, `phase08_direction_check.py`, `phase09_check.py`, and `trace_expansion_check.py` record computational checks from earlier stages. Run scripts from a disposable copy of this directory or the repository, as appropriate; they have not been rerun for this release package. The authoritative formal results are in `GoldStrongD/Main.lean`.

@@ -1,0 +1,37 @@
+direct exhaustive 5 1 planes for c=1 40 (a,eps) 62 min 4 max 5 PASS
+direct exhaustive 5 2 planes for c=1 40 (a,eps) 62 min 4 max 5 PASS
+direct exhaustive 5 3 planes for c=1 40 (a,eps) 62 min 4 max 5 PASS
+direct exhaustive 5 4 planes for c=1 40 (a,eps) 62 min 4 max 5 PASS
+direct exhaustive 7 1 planes for c=1 672 (a,eps) 254 min 80 max 92 PASS
+direct exhaustive 7 2 planes for c=1 672 (a,eps) 254 min 80 max 88 PASS
+direct exhaustive 7 3 planes for c=1 672 (a,eps) 254 min 80 max 92 PASS
+direct exhaustive 7 4 planes for c=1 672 (a,eps) 254 min 80 max 92 PASS
+direct exhaustive 7 5 planes for c=1 672 (a,eps) 254 min 80 max 88 PASS
+direct exhaustive 7 6 planes for c=1 672 (a,eps) 254 min 80 max 92 PASS
+param checks 5 1 A count 31 u count 3 min solutions 0 max |W| 16 small first-u failures 15
+param checks 5 2 A count 31 u count 2 min solutions 0 max |W| 16 small first-u failures 14
+param checks 5 3 A count 31 u count 2 min solutions 0 max |W| 16 small first-u failures 14
+param checks 5 4 A count 31 u count 3 min solutions 0 max |W| 16 small first-u failures 15
+param checks 7 1 A count 127 u count 2 min solutions 4 max |W| 32 small first-u failures 0
+param checks 7 2 A count 127 u count 2 min solutions 4 max |W| 32 small first-u failures 0
+param checks 7 3 A count 127 u count 2 min solutions 4 max |W| 32 small first-u failures 0
+param checks 7 4 A count 127 u count 2 min solutions 4 max |W| 32 small first-u failures 0
+param checks 7 5 A count 127 u count 2 min solutions 4 max |W| 32 small first-u failures 0
+param checks 7 6 A count 127 u count 2 min solutions 4 max |W| 32 small first-u failures 0
+param checks 9 1 A count 50 u count 1 min solutions 40 max |W| 64 small first-u failures 0
+param checks 9 2 A count 50 u count 1 min solutions 40 max |W| 64 small first-u failures 0
+param checks 9 4 A count 50 u count 1 min solutions 40 max |W| 64 small first-u failures 0
+param checks 9 5 A count 50 u count 1 min solutions 40 max |W| 64 small first-u failures 0
+param checks 9 7 A count 50 u count 1 min solutions 40 max |W| 64 small first-u failures 0
+param checks 9 8 A count 50 u count 1 min solutions 40 max |W| 64 small first-u failures 0
+param checks 11 1 A count 50 u count 1 min solutions 208 max |W| 128 small first-u failures 0
+param checks 11 2 A count 50 u count 1 min solutions 208 max |W| 128 small first-u failures 0
+param checks 11 3 A count 50 u count 1 min solutions 192 max |W| 128 small first-u failures 0
+param checks 11 4 A count 50 u count 1 min solutions 192 max |W| 128 small first-u failures 0
+param checks 11 5 A count 50 u count 1 min solutions 208 max |W| 128 small first-u failures 0
+param checks 11 6 A count 50 u count 1 min solutions 192 max |W| 128 small first-u failures 0
+param checks 11 7 A count 50 u count 1 min solutions 192 max |W| 128 small first-u failures 0
+param checks 11 8 A count 50 u count 1 min solutions 208 max |W| 128 small first-u failures 0
+param checks 11 9 A count 50 u count 1 min solutions 208 max |W| 128 small first-u failures 0
+param checks 11 10 A count 50 u count 1 min solutions 192 max |W| 128 small first-u failures 0
+TOTAL direct (A,eps) 1772 param A tests 1686 ALL PASS
