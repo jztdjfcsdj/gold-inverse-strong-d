@@ -1,0 +1,175 @@
+{
+  "GoldStrongD": [
+    "GoldStrongD.Algebra",
+    "GoldStrongD.Certificates.Decode",
+    "GoldStrongD.Certificates.N5I1",
+    "GoldStrongD.Certificates.N5I2",
+    "GoldStrongD.Certificates.N5I3",
+    "GoldStrongD.Certificates.N5I4",
+    "GoldStrongD.Certificates.N7I1",
+    "GoldStrongD.Certificates.N7I2",
+    "GoldStrongD.Certificates.N7I3",
+    "GoldStrongD.Certificates.N7I4",
+    "GoldStrongD.Certificates.N7I5",
+    "GoldStrongD.Certificates.N7I6",
+    "GoldStrongD.Certificates.PowerCodes",
+    "GoldStrongD.Certificates.Roots",
+    "GoldStrongD.Certificates.Transport",
+    "GoldStrongD.Counting",
+    "GoldStrongD.Direction",
+    "GoldStrongD.FieldBridge",
+    "GoldStrongD.GoldMap",
+    "GoldStrongD.GoodConcrete",
+    "GoldStrongD.GoodDirections",
+    "GoldStrongD.Integration",
+    "GoldStrongD.LinearTransport",
+    "GoldStrongD.Main",
+    "GoldStrongD.MainHigh",
+    "GoldStrongD.Multiplicity",
+    "GoldStrongD.Normalization",
+    "GoldStrongD.Parameterization",
+    "GoldStrongD.Quantitative",
+    "GoldStrongD.Radical",
+    "GoldStrongD.SkewKernel",
+    "GoldStrongD.Targets",
+    "GoldStrongD.Threshold",
+    "GoldStrongD.TraceExpansion",
+    "GoldStrongD.Walsh"
+  ],
+  "GoldStrongD.Algebra": [
+    "Mathlib"
+  ],
+  "GoldStrongD.AxiomAudit": [
+    "GoldStrongD"
+  ],
+  "GoldStrongD.Certificates.Decode": [
+    "GoldStrongD.Algebra",
+    "GoldStrongD.Certificates.Model",
+    "GoldStrongD.Targets"
+  ],
+  "GoldStrongD.Certificates.Model": [
+    "Mathlib"
+  ],
+  "GoldStrongD.Certificates.N5I1": [
+    "GoldStrongD.Certificates.Model"
+  ],
+  "GoldStrongD.Certificates.N5I2": [
+    "GoldStrongD.Certificates.Model"
+  ],
+  "GoldStrongD.Certificates.N5I3": [
+    "GoldStrongD.Certificates.Model"
+  ],
+  "GoldStrongD.Certificates.N5I4": [
+    "GoldStrongD.Certificates.Model"
+  ],
+  "GoldStrongD.Certificates.N7I1": [
+    "GoldStrongD.Certificates.Model"
+  ],
+  "GoldStrongD.Certificates.N7I2": [
+    "GoldStrongD.Certificates.Model"
+  ],
+  "GoldStrongD.Certificates.N7I3": [
+    "GoldStrongD.Certificates.Model"
+  ],
+  "GoldStrongD.Certificates.N7I4": [
+    "GoldStrongD.Certificates.Model"
+  ],
+  "GoldStrongD.Certificates.N7I5": [
+    "GoldStrongD.Certificates.Model"
+  ],
+  "GoldStrongD.Certificates.N7I6": [
+    "GoldStrongD.Certificates.Model"
+  ],
+  "GoldStrongD.Certificates.PowerCodes": [
+    "GoldStrongD.Certificates.Decode"
+  ],
+  "GoldStrongD.Certificates.Roots": [
+    "GoldStrongD.Certificates.PowerCodes",
+    "Mathlib.FieldTheory.Finite.GaloisField"
+  ],
+  "GoldStrongD.Certificates.Transport": [
+    "GoldStrongD.Certificates.N5I1",
+    "GoldStrongD.Certificates.N5I2",
+    "GoldStrongD.Certificates.N5I3",
+    "GoldStrongD.Certificates.N5I4",
+    "GoldStrongD.Certificates.N7I1",
+    "GoldStrongD.Certificates.N7I2",
+    "GoldStrongD.Certificates.N7I3",
+    "GoldStrongD.Certificates.N7I4",
+    "GoldStrongD.Certificates.N7I5",
+    "GoldStrongD.Certificates.N7I6",
+    "GoldStrongD.Certificates.Roots",
+    "GoldStrongD.LinearTransport"
+  ],
+  "GoldStrongD.Counting": [
+    "GoldStrongD.Walsh"
+  ],
+  "GoldStrongD.Direction": [
+    "GoldStrongD.Integration"
+  ],
+  "GoldStrongD.FieldBridge": [
+    "GoldStrongD.GoodConcrete"
+  ],
+  "GoldStrongD.GoldMap": [
+    "GoldStrongD.Parameterization"
+  ],
+  "GoldStrongD.GoodConcrete": [
+    "GoldStrongD.Direction",
+    "GoldStrongD.GoodDirections"
+  ],
+  "GoldStrongD.GoodDirections": [
+    "Mathlib"
+  ],
+  "GoldStrongD.Integration": [
+    "GoldStrongD.Counting",
+    "GoldStrongD.GoldMap",
+    "GoldStrongD.Threshold",
+    "GoldStrongD.TraceExpansion"
+  ],
+  "GoldStrongD.LinearTransport": [
+    "GoldStrongD.Normalization",
+    "Mathlib.FieldTheory.Finite.GaloisField"
+  ],
+  "GoldStrongD.Main": [
+    "GoldStrongD.Certificates.Transport",
+    "GoldStrongD.Quantitative"
+  ],
+  "GoldStrongD.MainHigh": [
+    "GoldStrongD.FieldBridge"
+  ],
+  "GoldStrongD.Multiplicity": [
+    "GoldStrongD.MainHigh"
+  ],
+  "GoldStrongD.Normalization": [
+    "GoldStrongD.Algebra",
+    "GoldStrongD.Targets"
+  ],
+  "GoldStrongD.Parameterization": [
+    "GoldStrongD.Algebra",
+    "GoldStrongD.Normalization"
+  ],
+  "GoldStrongD.Quantitative": [
+    "GoldStrongD.Multiplicity"
+  ],
+  "GoldStrongD.Radical": [
+    "GoldStrongD.Algebra",
+    "GoldStrongD.SkewKernel",
+    "GoldStrongD.Walsh"
+  ],
+  "GoldStrongD.SkewKernel": [
+    "Mathlib"
+  ],
+  "GoldStrongD.Targets": [
+    "Mathlib"
+  ],
+  "GoldStrongD.Threshold": [
+    "Mathlib"
+  ],
+  "GoldStrongD.TraceExpansion": [
+    "GoldStrongD.Parameterization",
+    "GoldStrongD.Radical"
+  ],
+  "GoldStrongD.Walsh": [
+    "Mathlib"
+  ]
+}

@@ -20,7 +20,7 @@ The zero color in the conventional strong D-property is supplied by repeated poi
 
 Original verified source commit (development repository): `9732f4d9a39c97c3032cb4ca6169bbd5c2157534`.
 
-The original full CI artifact records 38 passing project modules, a successful full build, and 128 audited declarations. The audited declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`.
+The original full CI artifact and the successful independent rebuild in this release repository (run 48725132887, attempt 1) each record 38 passing project modules, a successful full build, and 128 audited declarations. The verified release-repository commit is `928bc0bbb5228cc1e7ea2f3dc1c2221a115760c5`. See [final verification and provenance](FINAL_VERIFICATION.md) and [compact final CI evidence](evidence/final-ci/README.md). The audited declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`.
 
 Principal declarations in `GoldStrongD/Main.lean`:
 
@@ -37,7 +37,8 @@ Lean: `leanprover/lean4:v4.37.0-rc2`.
 Mathlib: `0c200c9b54fe785fbaeea52be8f47c60245788bc`.
 Use the committed `lake-manifest.json`; do not update locked dependencies.
 
-```sh
+```bash
+set -euo pipefail
 lean --version
 lake exe cache get
 lake build
@@ -59,4 +60,4 @@ Mathematical discovery, proof development and formalization were predominantly p
 
 ## Publication snapshot
 
-This repository is a curated release snapshot, not the original Git history. All 38 project Lean files and the three build/lock files are byte-identical to the supplied verified source archive. The workflow defaults to full mode, and documentation was updated. Compact prior CI evidence is in `evidence/original-ci/`. Earlier development records are retained separately by the project maintainer. Fresh verification of this snapshot is required before the initial release.
+This repository is a curated release snapshot, not the original Git history. All 38 project Lean files and the three build/lock files are byte-identical to the supplied verified source archive. The workflow defaults to full mode, and documentation was updated. Compact prior CI evidence is in `evidence/original-ci/`. Earlier development records are retained separately by the project maintainer. The fresh full verification succeeded at the commit above. Subsequent release-documentation and checksum updates do not modify Lean sources, locked dependencies, verification scripts or the verified workflow. `SHA256SUMS.txt` covers the release snapshot files other than itself (not the Git history); run `sha256sum -c SHA256SUMS.txt` from the repository root.

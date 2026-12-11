@@ -1,0 +1,5 @@
+stage	result
+Source Guard	PASS
+Lean Build	PASS
+Full Build	PASS
+Axiom Audit	PASS
