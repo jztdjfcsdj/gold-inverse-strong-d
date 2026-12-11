@@ -52,7 +52,7 @@ In GitHub Actions, select `full` when manually dispatching verification; push ve
 
 The result addresses the problem discussed in C. Carlet and E. Piccione, *On vectorial functions mapping strict affine subspaces of their domain into strict affine subspaces of their co-domain, and the strong D-property*, DOI: https://doi.org/10.3934/amc.2024025. Their correction, published on July 29, 2024, withdrew the original proof for the compositional inverse: https://doi.org/10.3934/amc.2024032.
 
-A mathematical research manuscript is in preparation. Historical priority, human expert review, and peer review remain pending. This is not a solution to the APN single-point modification conjecture.
+The English research manuscript is available as [PDF](paper/manuscript.pdf) and [LaTeX source](paper/manuscript.tex). It presents the complete analytic proof, finite boundary cases, and the relation to the formalized statements. Historical priority, human expert review, and peer review remain pending. This is not a solution to the APN single-point modification conjecture.
 
 ## Contributions and contact
 

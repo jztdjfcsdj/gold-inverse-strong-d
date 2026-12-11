@@ -1,0 +1,271 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Span}{\operatorname{span}}
+\title[Strong D-property of inverse Gold permutations]{The strong D-property of compositional inverses of Gold permutations and quantitative coverage of affine subspaces}
+\author{APN Research Project}
+\date{11 December 2026 --- Version 1.0, AI-assisted research artifact}
+\subjclass[2020]{94A60, 11T71, 11T23}
+\keywords{APN functions, Gold permutations, strong D-property, quadratic character sums, finite fields, formal verification}
+\begin{document}
+\begin{abstract}
+Let $K=\F_{2^n}$ with $n$ odd and $\gcd(i,n)=1$, and let $J$ denote the compositional inverse of the Gold permutation $x\mapsto x^{2^i+1}$. We prove that $J$ has the strong D-property for every $n\geq5$, addressing the problem left open in the 2024 correction of Carlet and Piccione. More generally, for $k\geq1$ and $n\geq6k+3$, every affine subspace of codimension $k$ contains a four-point affine plane on which the sum of the values of $J$ is any prescribed nonzero element of $K$. An explicit lower bound counts such unordered planes. The argument uses a parametrization of two Gold derivatives, a bound on the exceptional directions, and a radical bound for quadratic trace forms. The two remaining dimensions, five and seven, are treated by exact finite certificates. The principal statements have been formalized in Lean 4, including the finite certificates. This predominantly AI-generated manuscript has not undergone human peer review; historical priority is not asserted.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}
+For a function $H:K\to K$ and an affine subspace $A\subseteq K$, consider sums $\sum_{x\in P}H(x)$ over four-element subsets $P\subseteq A$ with $\sum_{x\in P}x=0$. Such a subset is exactly an affine plane of dimension two over $\F_2$. Write
+\[
+ R_A(c;H)=\#\{P\subseteq A: |P|=4,\ \sum_{x\in P}x=0,\ \sum_{x\in P}H(x)=c\}.
+\]
+The strong D-property, in the nonzero-value formulation used here, means that $R_A(c;H)>0$ for every affine hyperplane $A$ and every $c\in K^*=K\setminus\{0\}$. In the formulation allowing repeated points in a zero-sum quadruple, zero is represented by a repeated pair, so these formulations are equivalent. The property is relevant to restrictions and projections of almost perfect nonlinear (APN) functions; see \cite{CP,Correction}. A function is APN if each equation $H(x+a)+H(x)=b$, with $a\ne0$, has at most two solutions.
+
+Carlet and Piccione introduced the strong D-property in their study of affine restrictions of vectorial Boolean functions \cite{CP}. Their correction \cite{Correction}, published on 29 July 2024, withdraws the proof for the compositional inverse of the Gold APN permutation in Theorem 5.22 and identifies that assertion as an open problem. We give a proof of the assertion in odd dimensions at least five, and establish a quantitative statement for affine subspaces of higher codimension. The proof for sufficiently large dimension is entirely analytic, whereas the two small dimensions are settled by finite verification. No claim of historical priority over later or independently developed work is made.
+
+\begin{theorem}[Main results]\label{thm:main}
+Let $n\geq5$ be odd, $i\geq1$ with $\gcd(i,n)=1$, and $K=\F_{2^n}$. The map $g(x)=x^{2^i+1}$ is a permutation of $K$. Put $J=g^{-1}$, where the inverse is with respect to composition.
+\begin{enumerate}
+\item $J$ has the strong D-property.
+\item If $k\geq1$ and $n\geq6k+3$, then $R_A(c;J)>0$ for every affine subspace $A$ of codimension $k$ and every $c\in K^*$.
+\item In the range of (2), let $j=i\bmod n$, $s=2^{\min(j,n-j)}$, $q=2^n$, $m=2^k$, and set
+\begin{equation}\label{eq:E}
+ E=2+(m-1)(2s+4)+(m-1)^2,\qquad W=2^{(n+3)/2}.
+\end{equation}
+Then
+\begin{equation}\label{eq:bound}
+ 24m^3 R_A(c;J)\ \geq\ (q-E)\bigl(q-(m^3-m)W\bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In particular, both factors on the right of \eqref{eq:bound} are positive. This is a lower bound on unordered planes rather than ordered quadruples. The dimension threshold and the numerical bound are not asserted to be optimal.
+
+\section{Normalizations and a parametrization}
+Throughout the analytic proof assume $k\geq1$ and $n\geq6k+3$. Reduction of $i$ modulo $n$ leaves the Gold map unchanged. Write $i$ for the reduced exponent, so $1\leq i<n$. If $s=2^i$, then $\gcd(s^2-1,q-1)=1$ since $\gcd(2i,n)=1$. Thus $d=s+1$ is relatively prime to $q-1$, and $g(x)=x^d$ is bijective. Its derivative
+\begin{equation}\label{eq:derivative}
+ D_u g(y)=g(y+u)+g(y)=uy^s+u^sy+u^d
+\end{equation}
+is two-to-one when $u\ne0$: the kernel of its linear part is $\{0,u\}$, because the fixed field of $t\mapsto t^s$ is $\F_2$. Hence $g$ is APN, and exchanging input and output coordinates of its graph shows that $J$ is APN as well. In detail, for nonzero input difference $a$, a solution of $J(x+a)+J(x)=b$ has $b\ne0$ and corresponds bijectively to a solution of $g(y+b)+g(y)=a$.
+
+Two reductions preserve the number of planes. First, for $c\ne0$, scaling $x=c^dX$ gives $J(x)=cJ(X)$; the map $P\mapsto c^{-d}P$ identifies the representations of $c$ on $A$ with those of $1$ on $c^{-d}A$. Second, $g_{n-i}(y)=g_i(y)^{2^{n-i}}$ and the latter Frobenius map is invertible and $\F_2$-linear. Accordingly, changing $i$ to $n-i$ amounts to an invertible linear change of input for the inverse function, preserving the statement for arbitrary affine subspaces. We therefore assume $c=1$ and $1\leq i\leq(n-1)/2$; $s$ now denotes the reduced power of two in \eqref{eq:E}.
+
+Fix $u\in K\setminus\{0,1\}$, put $v=u+1$, and consider four Gold preimages
+\[
+ y,\quad y+u,\quad z,\quad z+v.
+\]
+Their sum is $1$. Their Gold images have sum zero if and only if $D_u g(y)=D_v g(z)$. Let $r$ be defined by $r^s=u$, put $C=u^d+v^d$ and $t=ry+(r+1)z$. The derivative equality is equivalent to
+\[
+ t^s+r^{s^2}y+(r+1)^{s^2}z+C=0.
+\]
+Set $D=r^{s^2-1}+(r+1)^{s^2-1}$. Since the exponent $s^2-1$ permutes $K^*$ and $r,r+1$ are distinct nonzero elements, $D\ne0$. Solving the two linear equations for $y,z$ yields
+\begin{equation}\label{eq:param}
+ \begin{split}
+ y(t)&=\frac{t^s+(r+1)^{s^2-1}t+C}{rD},\\
+ z(t)&=\frac{t^s+r^{s^2-1}t+C}{(r+1)D}.
+ \end{split}
+\end{equation}
+Conversely, these formulas give a solution for every $t$, with $ry(t)+(r+1)z(t)=t$. They are a bijective parametrization of all pairs solving the derivative equality. Thus there are $q$ ordered pairs for each fixed $u$.
+
+The four preimages are distinct: equality within either pair is excluded by $u,v\ne0$. Equality across pairs would force two Gold images to coincide; the zero sum of all four images would force the remaining two images to coincide too. Injectivity of $g$ would then give a zero sum of the preimages, contradicting their sum $1$. Their four images are consequently distinct as well.
+
+\section{Affine constraints and good directions}
+Let $\Tr:K\to\F_2$ be the absolute trace. Since $n$ is odd, $\Tr(1)=1$, and the pairing $(b,x)\mapsto\Tr(bx)$ is nondegenerate (if $b\ne0$, take $x=b^{-1}$). Thus there is a $k$-dimensional binary subspace $B\subseteq K$ and a linear functional $\varepsilon:B\to\F_2$ such that
+\begin{equation}\label{eq:affine}
+ A=\{x\in K:\Tr(bx)=\varepsilon(b)\ \text{for all }b\in B\}.
+\end{equation}
+Write $w(t)=D_u g(y(t))=D_v g(z(t))$. By \eqref{eq:param} and \eqref{eq:derivative}, $w$ is affine over $\F_2$. Membership of all four images in $A$ is equivalent to the following $3k$ binary constraints (it suffices to impose them on a basis of $B$):
+\begin{equation}\label{eq:constraints}
+ \Tr(by(t)^d)=\varepsilon(b),\quad
+ \Tr(bz(t)^d)=\varepsilon(b),\quad \Tr(bw(t))=0.
+\end{equation}
+Indeed the other two images are respectively $y(t)^d+w(t)$ and $z(t)^d+w(t)$.
+
+The image of $D_u g$ is the affine hyperplane
+\[
+ I_u=\{w:\Tr(\eta_u w)=1\},\qquad \eta_u=u^{-d}.
+\]
+This follows by dividing \eqref{eq:derivative} by $u^d$, obtaining $(y/u)^s+y/u+1$ of trace one. Its image has $q/2$ elements. Since $\eta_u\ne\eta_v$ by bijectivity of the power $d$, $I_u\cap I_v$ is a nonempty affine subspace of codimension two. Each value in this intersection has two preimages under each derivative; by the bijection in \eqref{eq:param}, it occurs exactly four times as $w(t)$.
+
+In particular, if
+\begin{equation}\label{eq:G1}
+ B\cap\Span_{\F_2}\{\eta_u,\eta_v\}=\{0\},
+\end{equation}
+then for each nonzero $h\in B$ the linear functional $\Tr(hw)$ is nonconstant on $I_u\cap I_v$, since the annihilator of the direction of this intersection is precisely the span in \eqref{eq:G1}. Its two values occur equally often. Hence
+\begin{equation}\label{eq:pure}
+ \sum_{t\in K}(-1)^{\Tr(hw(t))}=0\qquad(0\ne h\in B).
+\end{equation}
+
+A second condition will ensure that the non-pure characters in the count have a nonzero coefficient at a particular quadratic trace term. For $Y=\alpha t^s+\beta t+\gamma$, expand $Y^d=Y^sY$. Apart from affine terms, the trace of $aY^d$ has terms with exponents $s^2+1$, $s^2+s$ and $s+1$; the term with exponent $s^2+s$ is reduced to $s+1$ by the invariance of trace under Frobenius. Thus the quadratic part is of the form
+\[
+ \Tr(a\alpha^s\beta\,t^{s^2+1}+Q t^{s+1})
+\]
+for some $Q\in K$. Substituting \eqref{eq:param}, the first coefficient before multiplication by $a$ is respectively
+\[
+ P_y=\frac{(r+1)^{s^2-1}}{r^dD^d},\qquad
+ P_z=\frac{r^{s^2-1}}{(r+1)^dD^d}.
+\]
+Both are nonzero and
+\begin{equation}\label{eq:ratio}
+ \frac{P_y}{P_z}=\left(\frac{r+1}{r}\right)^{s^2+s}=\left(\frac vu\right)^d.
+\end{equation}
+The map $u\mapsto(v/u)^d$ is injective on $K\setminus\{0,1\}$, because $v/u=1+1/u$ and the $d$th power is a permutation. Consequently at most $(m-1)^2$ values of $u$ fail the condition
+\begin{equation}\label{eq:G2}
+ aP_y+bP_z\ne0\quad\text{for every }(a,b)\in B^2\setminus\{(0,0)\}.
+\end{equation}
+Indeed, a failure requires $a,b$ both nonzero and $P_y/P_z=b/a$.
+
+\begin{lemma}[Number of good directions]\label{lem:directions}
+At least $q-E$ values of $u\in K\setminus\{0,1\}$ satisfy both \eqref{eq:G1} and \eqref{eq:G2}, with $E$ defined in \eqref{eq:E}. In the stated dimension range $q-E>0$.
+\end{lemma}
+\begin{proof}
+For each $h\in B\setminus\{0\}$, the equations $\eta_u=h$ and $\eta_v=h$ each exclude at most one direction. The remaining obstruction, $\eta_u+\eta_v=h$, implies
+\[
+ h[u(u+1)]^d+u^s+u+1=0,
+\]
+by clearing denominators and expanding $(u+1)^d+u^d$. This polynomial has degree $2d$ with nonzero leading coefficient $h$, so has at most $2d$ roots. Including $0,1$, the number of directions excluded by these tests and \eqref{eq:G2} is at most $2+(m-1)(2+2d)+(m-1)^2=E$.
+
+For positivity, $2s\leq 2^{(n+1)/2}$ and $q\geq8m^6$. Thus
+\[
+ E\leq m2^{(n+1)/2}+m^2+4m+2<q.
+\]
+The first term is at most $q/2$ because $n\geq2k+3$. For $m\geq2$, the remaining terms are less than $4m^6\leq q/2$ (for instance $m^2+4m+2\leq4m^2<4m^6$). This proves the assertion.
+\end{proof}
+
+\section{A quadratic character-sum estimate}
+Write $\theta(x)=x^s$, so $K^\theta=\F_2$. We give the kernel estimate used in the proof rather than assuming a bound on the ordinary polynomial degree of the expressions involving $\theta$.
+\begin{lemma}[Skew-polynomial kernel bound]\label{lem:skew}
+If $L(x)=\sum_{j=0}^{r}a_j\theta^j(x)$, where $a_r\ne0$, then the binary dimension of $\ker L$ is at most $r$.
+\end{lemma}
+\begin{proof}
+Induct on $r$. For $r=0$ the kernel is zero. For $r>0$ there is nothing to prove if the kernel is zero. Otherwise choose $u\ne0$ with $L(u)=0$. Put $b_j=a_j\theta^j(u)$, so $\sum_{j=0}^r b_j=0$. Set $c_j=\sum_{\ell=j+1}^{r}b_\ell$ for $0\leq j<r$ and $M(x)=\sum_{j=0}^{r-1}c_j\theta^j(x)$. Expansion shows $L(ux)=M(\theta(x)+x)$: the highest coefficient is $c_{r-1}=b_r$, intermediate coefficients are $c_{j-1}+c_j=b_j$, and $c_0=b_0$. By induction $\dim\ker M\leq r-1$. The kernel of $\theta+\mathrm{id}$ has dimension one. Rank-nullity on the inverse image of $\ker M$ bounds the kernel of the composition by $r$. Multiplication by $u$ is invertible, completing the proof.
+\end{proof}
+
+\begin{lemma}[Walsh bound]\label{lem:walsh}
+Let $P,Q\in K$ with $P\ne0$, and let $\ell:K\to\F_2$ be any affine function. Then, for $f(x)=\Tr(Px\theta^2(x)+Qx\theta(x))+\ell(x)$,
+\[
+ \left|\sum_{x\in K}(-1)^{f(x)}\right|\leq\sqrt{8q}.
+\]
+\end{lemma}
+\begin{proof}
+The polarization $f(x+y)+f(x)+f(y)+f(0)$ is an alternating binary bilinear form. Moving the Frobenius maps from the second variable using trace invariance, its coefficient against the second variable in the trace pairing is
+\[
+ P\theta^2(x)+\theta^{-2}(Px)+Q\theta(x)+\theta^{-1}(Qx).
+\]
+The radical consists precisely of the zeros of this expression. Applying $\theta^2$ gives the equivalent equation
+\[
+ \theta^2(P)\theta^4(x)+\theta^2(Q)\theta^3(x)+\theta(Q)\theta(x)+Px=0.
+\]
+The highest coefficient is nonzero. Lemma~\ref{lem:skew} therefore bounds the radical dimension by four. The rank of an alternating form is even: if the form is nonzero, choose two vectors with pairing one, split off their nondegenerate two-dimensional span, and induct on its orthogonal complement. Since $n$ is odd, the radical dimension is odd and hence at most three.
+
+Writing $S=\sum_x(-1)^{f(x)}$ and using the substitution $(x,y)\mapsto(x,x+y)$ in $S^2$ gives
+\[
+ S^2=q\sum_{x\in\rad f}(-1)^{f(x)+f(0)},
+\]
+where $\rad f$ denotes the radical of the polarization. The inner sum over the other variable vanishes for each nonzero linear character. It follows that $S^2\leq q\,2^3$, proving the estimate.
+\end{proof}
+
+For a good direction $u$ and $(a,b,h)\in B^3$, put
+\[
+ f_{a,b,h}(t)=\Tr\bigl(ay(t)^d+bz(t)^d+hw(t)\bigr).
+\]
+When $(a,b)\ne(0,0)$, the expansion preceding \eqref{eq:ratio} expresses this as the function in Lemma~\ref{lem:walsh} with $P=aP_y+bP_z\ne0$, plus an affine term. The term $\Tr(hw(t))$ is affine, as required. Thus every such character satisfies the bound $\sqrt{8q}$. For $a=b=0$ and $h\ne0$, the character sum vanishes by \eqref{eq:pure}.
+
+\section{Counting planes}
+Fix a good direction, and let $N_u$ count the values of $t$ satisfying \eqref{eq:constraints}. Expanding the indicator of these constraints by binary character orthogonality yields
+\begin{equation}\label{eq:fourier}
+ N_u=\frac{1}{m^3}\sum_{a,b,h\in B}(-1)^{\varepsilon(a)+\varepsilon(b)}
+       \sum_{t\in K}(-1)^{f_{a,b,h}(t)}.
+\end{equation}
+The zero character contributes $q$, the other $m-1$ pure characters contribute zero, and the remaining $m^3-m$ characters have absolute value at most $W=\sqrt{8q}=2^{(n+3)/2}$. Therefore
+\begin{equation}\label{eq:N}
+ N_u\geq\frac{q-(m^3-m)W}{m^3}>0.
+\end{equation}
+Indeed $n\geq6k+3$ implies $\sqrt q\geq\sqrt 8\,m^3$, so $q\geq m^3 W$ and the numerator is at least $mW>0$.
+
+Each admissible $(u,t)$ produces an unordered plane of four Gold images in $A$ with sum zero and inverse-value sum one. For a fixed such plane, its four preimages under $g$ are uniquely determined. There are at most six choices of the first unordered pair of preimages, and its sum determines $u$. The other pair is its complement, and its sum is $v=1+u$. Each pair has two orderings, and the resulting ordered choices $(y,z)$ determine $t=ry+(r+1)z$. Hence each plane is represented by at most $6\cdot2\cdot2=24$ parameter pairs $(u,t)$. Combining Lemma~\ref{lem:directions} and \eqref{eq:N},
+\[
+ 24R_A(1;J)\geq\sum_{u\ \mathrm{good}}N_u\geq
+ \frac{(q-E)(q-(m^3-m)W)}{m^3}.
+\]
+Undoing the two normalizations proves parts (2) and (3) of Theorem~\ref{thm:main}. With $k=1$, the argument proves part (1) for all odd $n\geq9$.
+
+\section{The finite boundary dimensions}
+For $n=5,7$ we use exact finite enumeration, not an extrapolation from tested large dimensions. For each $i=1,\ldots,n-1$ (all are coprime to $n$ in these two dimensions), construct the Gold permutation table and fix the prescribed value $c=1$ by the scaling argument in Section 2. Use polynomial-basis models with moduli $X^5+X^2+1$ and $X^7+X+1$, respectively. The supplied enumeration checks that a nonzero generator has a full cycle of $2^n-1$ distinct nonzero elements, with return to one. This certifies that every nonzero element of the quotient ring is a unit, so it is a field. Addition is bitwise XOR on polynomial codes.
+
+Enumerate all triples $y_1<y_2<y_3$ in the integer ordering of the codes, compute $y_4=1+y_1+y_2+y_3$, and retain precisely those with $y_4>y_3$ and $\sum_jg(y_j)=0$. The resulting four images form a plane, and conversely each such plane of inverse-value sum one occurs exactly once, by the unique increasing ordering of its four preimages. For each nonzero $a\in K$ and $e\in\F_2$, count the retained planes for which all four images satisfy $\Tr(ax)=e$. Nondegeneracy of the trace pairing proves that this covers all affine hyperplanes.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$n$ & Exponents $i$ & Planes per $i$ & Hyperplanes per $i$ & Minimum count\\
+\midrule
+5 & $1,2,3,4$ & 40 & 62 & 4\\
+7 & $1,2,3,4,5,6$ & 672 & 254 & 80\\
+\bottomrule
+\end{tabular}
+\end{center}
+The minimum is taken over every exponent and affine hyperplane in the row. The exact enumeration was reproduced for the preparation of this manuscript using the supplied script \path{experiments/gold_inverse.py}. There are $4\cdot62+6\cdot254=1772$ exponent--hyperplane instances. All counts are positive. In particular, the following pseudocode describes the exhaustive check (field sums and products are exact):
+\begin{verbatim}
+for n in (5, 7):
+  construct the field and verify the full nonzero cycle
+  for i in 1,...,n-1:
+    G[y] = y^(2^i+1) for every y; check G is bijective
+    P = empty list
+    for y1 < y2 < y3:
+      y4 = 1 + y1 + y2 + y3
+      if y4 > y3 and sum(G[yj] for j=1,...,4) == 0:
+        append (G[y1],G[y2],G[y3],G[y4]) to P
+    for a != 0 and e in {0,1}:
+      assert count(X in P with all Tr(a*x)==e) > 0
+\end{verbatim}
+
+The formalization also supplies explicit witnesses, using polynomial codes for $X^5+X^3+1$ and $X^7+X^3+1$ rather than the two models above. It checks every nonzero binary coordinate mask and each right-hand-side bit, with a certificate for each exponent. The arithmetic checks are by ordinary Lean kernel reduction; a formal transport argument constructs roots in an arbitrary field of the appropriate cardinality and proves that the decoded witnesses cover every affine hyperplane. This avoids reliance on the informal enumeration or on a particular presentation of the field. See the certificate modules cited in Section 7. Scaling from value one now proves the claim for arbitrary nonzero $c$. Combined with the analytic argument, this completes Theorem~\ref{thm:main}.
+
+\section{Formal verification and reproducibility}
+The accompanying Lean 4 artifact \cite{artifact} formalizes all three parts of Theorem~\ref{thm:main}, including the bijectivity of the Gold map. In \texttt{GoldStrongD/Targets.lean}, \texttt{HasFour} requires four pairwise distinct points with the stated membership and sum conditions, \texttt{CodimCoverage} quantifies over every coset of every submodule of the indicated codimension, and \texttt{representationCount} counts four-element subsets rather than ordered tuples. The predicate \texttt{QuantitativeCoverage} uses exactly the integer inequality \eqref{eq:bound}, with the exponent reduced modulo $n$ in the final theorem.
+
+The principal declarations in namespace \texttt{GoldStrongD}, file \texttt{Main.lean}, are:
+\begin{itemize}
+\item \texttt{gold\_inverse\_strong\_all}: part (1);
+\item \texttt{gold\_inverse\_high\_all}: part (2);
+\item \texttt{gold\_inverse\_quantitative\_all}: part (3);
+\item \texttt{gold\_inverse\_all\_results}: existence of the actual compositional inverse and the three conclusions together.
+\end{itemize}
+The aggregate declaration assumes a finite field with its $\F_2$-algebra structure, binary dimension $n$, oddness, $n\geq5$, and coprimality of the exponent index. It does not take the desired inverse, existence of good directions, character-sum bound or multiplicity inequality as additional hypotheses.
+
+The analytic development is organized in \texttt{Parameterization}, \texttt{GoodConcrete}, \texttt{SkewKernel}, \texttt{Radical}, \texttt{Walsh}, \texttt{MainHigh}, and \texttt{Quantitative}, with supporting modules. The small cases are in \texttt{Certificates/N5I1} through \texttt{N5I4}, \texttt{Certificates/N7I1} through \texttt{N7I6}, and the associated \texttt{Model}, \texttt{Roots}, \texttt{Decode}, \texttt{PowerCodes} and \texttt{Transport} modules. The mathematical presentation above follows the original analytic research notes, with the finite verification and formalized statement checked against the final source snapshot.
+
+The archived successful full CI run in the release repository is run 48725132887, attempt 1, at commit
+\begin{center}\small\texttt{928bc0bbb5228cc1e7ea2f3dc1c2221a115760c5}.\end{center}
+It reports 38 passing project modules, a successful full build, and 128 audited declarations. The archived raw audit gives only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} for the aggregate theorem. The proof source and locked dependencies were also compared with the earlier verified development snapshot. The verification uses Lean 4.37.0-rc2 and Mathlib commit
+\begin{center}\small\texttt{0c200c9b54fe785fbaeea52be8f47c60245788bc}.\end{center}
+The following commands reproduce the build and audit from the repository root using the committed dependency manifest:
+\begin{verbatim}
+lake exe cache get
+lake build
+lake env lean GoldStrongD/AxiomAudit.lean > axiom-audit.log
+python3 scripts/audit_axioms.py axiom-audit.log
+\end{verbatim}
+The shell commands should be run sequentially, stopping on any failure; the supplied GitHub Actions workflow offers full verification. Provenance is recorded in \path{FINAL_VERIFICATION.md}; compact evidence is in \path{evidence/final-ci/}. The preparation of this manuscript did not rerun the entire Lean build; the verification claims refer to the archived successful run. The added manuscript and documentation do not change the previously verified Lean sources.
+
+\section{Scope and disclosure}
+The result concerns the compositional inverse of a Gold permutation, not the multiplicative inverse $x\mapsto x^{-1}$ on a field. It asserts the existence of planes somewhere in each specified affine subspace; it does not assert existence through every fixed point, nor does it resolve the general APN single-point modification conjecture. The large-dimension proof uses the specific Gold exponent in both the parametrization and the trace-rank estimate. No extension to arbitrary APN permutations is claimed. Formal verification establishes the checked mathematical statements under their stated hypotheses; it does not establish historical novelty, optimality of the bounds, or peer-review acceptance.
+
+This artifact is part of an independent experiment in AI-assisted mathematical research. The mathematical discovery, proof development, formalization, and initial manuscript preparation were predominantly performed by AI systems; human contributions include research direction, coordination, verification operations and artifact management. The project name denotes the research artifact and contact identity, not a research institution or a claim of institutional endorsement. Human expert review remains pending. Corrections and relevant literature are welcome through the repository's Issues page.
+
+\begin{thebibliography}{9}
+\bibitem{CP} C. Carlet and E. Piccione, On vectorial functions mapping strict affine subspaces of their domain into strict affine subspaces of their co-domain, and the strong D-property, \emph{Advances in Mathematics of Communications} \textbf{19} (2025), 793--828. \href{https://doi.org/10.3934/amc.2024025}{doi:10.3934/amc.2024025}. Early access 3 June 2024; see the correction below.
+\bibitem{Correction} C. Carlet and E. Piccione, Correction of the article ``On vectorial functions mapping strict affine subspaces of their domain into strict affine subspaces of their co-domain, and the strong D-property'', \emph{Advances in Mathematics of Communications} \textbf{18} (2024), 1911--1915. \href{https://doi.org/10.3934/amc.2024032}{doi:10.3934/amc.2024032}.
+\bibitem{artifact} APN Research Project, \emph{GoldStrongD: Lean 4 proof artifact and verification materials}, \url{https://github.com/jztdjfcsdj/gold-inverse-strong-d}, verified source snapshot \texttt{928bc0b} (2026).
+\end{thebibliography}
+\end{document}
