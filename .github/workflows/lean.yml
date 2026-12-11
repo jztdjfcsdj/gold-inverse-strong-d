@@ -20,10 +20,14 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Disk space before verification
+        run: df -h
 
       - name: Select targets and check source
         id: selection
@@ -45,7 +49,8 @@ jobs:
           set -euo pipefail
           python3 scripts/source_guard.py | tee evidence/source-guard.log
 
-      - uses: actions/cache@v4
+      - name: Restore dependency cache
+        uses: actions/cache/restore@v4
         with:
           path: |
             ~/.elan
@@ -67,7 +72,8 @@ jobs:
           git -C .lake/packages/mathlib rev-parse HEAD | tee evidence/mathlib-commit.txt
           grep -Fx 0c200c9b54fe785fbaeea52be8f47c60245788bc evidence/mathlib-commit.txt
 
-      - uses: actions/cache@v4
+      - name: Restore project cache
+        uses: actions/cache/restore@v4
         if: steps.selection.outputs.mode == 'fast'
         with:
           path: .lake/build
@@ -111,6 +117,13 @@ jobs:
           stages = [('Source Guard','GUARD'), ('Lean Build','MODULES'), ('Full Build','FULL'), ('Axiom Audit','AUDIT')]
           Path('evidence/stages.tsv').write_text('stage\tresult\n' + ''.join(f'{stage}\t{statuses[os.environ[key]]}\n' for stage,key in stages))
           PY
+
+      - name: Disk space after verification
+        if: always()
+        run: |
+          mkdir -p evidence
+          df -h | tee evidence/disk-usage.txt
+          du -sh ~/.elan .lake/packages .lake/build 2>/dev/null || true
 
       - uses: actions/upload-artifact@v4
         if: always()
